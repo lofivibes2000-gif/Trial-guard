@@ -1,0 +1,34 @@
+{
+  "name": "trialguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TrialGuard — never get surprise-charged again",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "build:packages": "npm run build -w @trialguard/shared && npm run build -w @trialguard/db",
+    "build:api": "npm run build -w @trialguard/api",
+    "build:web": "npm run build -w @trialguard/web",
+    "build": "npm run build:packages && npm run build:api && npm run build:web",
+    "typecheck:packages": "npm run typecheck -w @trialguard/shared && npm run typecheck -w @trialguard/db",
+    "typecheck:api": "npm run typecheck -w @trialguard/api",
+    "typecheck:web": "npm run typecheck -w @trialguard/web",
+    "typecheck": "npm run build:packages && npm run typecheck:packages && npm run typecheck:api && npm run typecheck:web",
+    "test:shared": "npm run test -w @trialguard/shared",
+    "test:api": "npm run test -w @trialguard/api",
+    "test:web": "npm run test -w @trialguard/web",
+    "test": "npm run build:packages && npm run test:shared && npm run test:api && npm run test:web",
+    "migrate": "npm run migrate -w @trialguard/db",
+    "seed": "npm run seed -w @trialguard/db",
+    "dev:api": "npm run dev -w @trialguard/api",
+    "dev:web": "npm run dev -w @trialguard/web",
+    "dev": "node scripts/dev.mjs",
+    "cron": "npm run cron -w @trialguard/api",
+    "clean": "rm -rf packages/*/dist apps/*/dist apps/web/.next .pglite"
+  }
+}

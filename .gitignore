@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+.pglite/
+*.log
+.env
+.env.local
+.DS_Store
+apps/web/public/ads.txt
+.turbo/
+.home/
+.plugin-cache/
+
+# Deploy key — never commit the private key
+.deploy/
+
+# Packaging artifact
+trialguard-source.zip
